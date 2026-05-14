@@ -428,6 +428,48 @@ body::before {
     gap: 8px;
 }
 
+.meta-list {
+    align-items: center;
+}
+
+.meta-list__details {
+    display: inline-block;
+}
+
+.meta-list__summary {
+    cursor: pointer;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.84rem;
+    border: 1px solid var(--button-border);
+    border-radius: 999px;
+    min-height: 30px;
+    padding: 5px 10px;
+    background: var(--meta-pill-bg);
+}
+
+.meta-list__summary::-webkit-details-marker {
+    display: none;
+}
+
+.meta-list__summary::before {
+    content: "+";
+    display: inline-block;
+    margin-right: 6px;
+}
+
+.meta-list__details[open] .meta-list__summary::before {
+    content: "-";
+}
+
+.meta-list__details[open] .meta-list__summary {
+    margin-bottom: 8px;
+}
+
+.meta-list--secondary {
+    margin-top: 0;
+}
+
 .badge,
 .meta-pill {
     display: inline-flex;
@@ -447,6 +489,36 @@ body::before {
 
 .quest-card__description {
     white-space: normal;
+}
+
+.quest-card__details {
+    margin-top: 8px;
+}
+
+.quest-card__summary {
+    cursor: pointer;
+    color: var(--accent-deep);
+    font-weight: 700;
+    list-style: none;
+}
+
+.quest-card__summary::-webkit-details-marker {
+    display: none;
+}
+
+.quest-card__summary::before {
+    content: "+";
+    display: inline-block;
+    width: 1rem;
+    margin-right: 6px;
+}
+
+.quest-card__details[open] .quest-card__summary::before {
+    content: "-";
+}
+
+.quest-card__details[open] .quest-card__summary {
+    margin-bottom: 4px;
 }
 
 .empty-state {
@@ -489,5 +561,9 @@ body::before {
 
     .quest-card {
         padding: 16px;
+    }
+
+    .quest-card__summary {
+        font-size: 0.95rem;
     }
 }

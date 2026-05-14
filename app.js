@@ -194,8 +194,8 @@ function renderQuestList(filtered) {
 
     elements.questList.innerHTML = filtered.map((quest) => {
         const isComplete = Boolean(state.progress[quest.id]);
-        const pills = [
-            quest.type,
+        const primaryPill = quest.type;
+        const secondaryPills = [
             quest.region,
             quest.questGiver ? 'Giver: ' + quest.questGiver : '',
             quest.location ? 'Location: ' + quest.location : '',
@@ -213,8 +213,23 @@ function renderQuestList(filtered) {
             '<span class="badge">#' + escapeHtml(String(quest.sortOrder)) + '</span>',
             '</div>',
             '</div>',
-            '<div class="meta-list">' + pills.map((pill) => '<span class="meta-pill">' + escapeHtml(pill) + '</span>').join('') + '</div>',
-            (quest.description ? '<p class="quest-card__description">' + escapeHtml(quest.description) + '</p>' : ''),
+            '<div class="meta-list">',
+            '<span class="meta-pill meta-pill--primary">' + escapeHtml(primaryPill) + '</span>',
+            (secondaryPills.length ? [
+                '<details class="meta-list__details">',
+                '<summary class="meta-list__summary">Show more</summary>',
+                '<div class="meta-list meta-list--secondary">',
+                secondaryPills.map((pill) => '<span class="meta-pill">' + escapeHtml(pill) + '</span>').join(''),
+                '</div>',
+                '</details>'
+            ].join('') : ''),
+            '</div>',
+            (quest.description ? [
+                '<details class="quest-card__details">',
+                '<summary class="quest-card__summary">Quest notes</summary>',
+                '<p class="quest-card__description">' + escapeHtml(quest.description) + '</p>',
+                '</details>'
+            ].join('') : ''),
             '</div>',
             '</div>',
             '</article>'
