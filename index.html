@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOTK Quest Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero__toolbar">
+                <button id="themeToggle" class="button button--theme" type="button" aria-pressed="false">Dark mode</button>
+            </div>
+            <div class="hero__copy">
+                <p class="eyebrow">The Legend of Zelda: Tears of the Kingdom</p>
+                <h1>TOTK Quest Tracker</h1>
+                <p class="hero__intro">
+                    Track every main quest, side quest, side adventure, and shrine quest in one place.
+                    Progress is saved in your browser, so you can keep chipping away at Hyrule without a login.
+                </p>
+            </div>
+            <div class="hero__panel">
+                <div class="hero__stat">
+                    <span class="hero__stat-label">Completed</span>
+                    <strong id="heroCompleted">0 / 0</strong>
+                </div>
+                <div class="hero__stat">
+                    <span class="hero__stat-label">Progress</span>
+                    <strong id="heroPercent">0%</strong>
+                </div>
+                <div class="hero__bar" aria-hidden="true">
+                    <span id="heroBarFill"></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="layout">
+            <section class="controls card">
+                <div class="controls__grid">
+                    <label class="field">
+                        <span>Search</span>
+                        <input id="searchInput" type="search" placeholder="Search by quest, giver, location, or description">
+                    </label>
+
+                    <label class="field">
+                        <span>Type</span>
+                        <select id="typeFilter">
+                            <option value="all">All quest types</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Region</span>
+                        <select id="regionFilter">
+                            <option value="all">All regions</option>
+                        </select>
+                    </label>
+
+                    <label class="field">
+                        <span>Status</span>
+                        <select id="statusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="open">Not completed</option>
+                            <option value="done">Completed</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="actions">
+                    <button id="completeVisibleButton" class="button button--primary" type="button">Mark visible complete</button>
+                    <button id="resetVisibleButton" class="button" type="button">Reset visible</button>
+                    <button id="clearAllButton" class="button button--ghost" type="button">Clear all progress</button>
+                </div>
+            </section>
+
+            <section class="stats-grid" id="statsGrid" aria-label="Quest progress by category"></section>
+
+            <section class="results card">
+                <div class="results__header">
+                    <div>
+                        <h2>Quest Checklist</h2>
+                        <p id="resultsSummary">Loading quests...</p>
+                    </div>
+                    <p class="results__hint">Click a checkbox to update progress instantly.</p>
+                </div>
+                <div id="questList" class="quest-list" aria-live="polite"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="data/quests.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
